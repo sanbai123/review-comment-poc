@@ -1,0 +1,15 @@
+name: rc-poc
+on:
+  pull_request_review_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  t:
+    if: contains(github.event.comment.body, 'CI format please')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - run: npm ci
